@@ -1,0 +1,32 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python compiled bytecode
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local environment configuration variables
+**/.env
+**/.env.local
+**/.env.*
+!**/.env.example
+
+# Editor-specific configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
