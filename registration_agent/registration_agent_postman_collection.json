@@ -1,0 +1,104 @@
+{
+  "info": {
+    "_postman_id": "c1f7a0b3-9e4b-4b1a-8c2d-registration-agent",
+    "name": "Registration Automation Agent API",
+    "description": "Postman Collection for testing the Multi-Agent Hackathon Registration Automation Agent backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Check (GET /health)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        },
+        "description": "Check whether the Registration Automation Agent backend is healthy and running."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Process Registration - Registration Ready (POST /process)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"usr_101\",\n  \"input\": {\n    \"profile\": {\n      \"name\": \"Sarah Connor\",\n      \"email\": \"sarah.connor@cyberdyne.org\",\n      \"phone\": \"+19876543210\",\n      \"college\": \"MIT\",\n      \"department\": \"Computer Science\",\n      \"year\": \"Junior\",\n      \"github\": \"https://github.com/sconnor\",\n      \"linkedin\": \"https://linkedin.com/in/sconnor\"\n    },\n    \"team\": {\n      \"team_name\": \"Resistance AI\",\n      \"leader\": \"Sarah Connor\",\n      \"members\": [\"John Connor\", \"Kyle Reese\"],\n      \"team_size\": 3\n    },\n    \"documents\": {\n      \"resume_uploaded\": true,\n      \"college_id_uploaded\": true,\n      \"project_abstract\": \"Developing an autonomous defensive multi-agent network for real-time threat analysis during hackathon deployment.\"\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/process",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["process"]
+        },
+        "description": "Processes complete valid input. Yields status 'Registration Ready' with 100% completion."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Process Registration - Incomplete Profile (POST /process)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"usr_102\",\n  \"input\": {\n    \"profile\": {\n      \"name\": \"Alex Smith\",\n      \"email\": \"invalid_email_address\",\n      \"phone\": \"12345\",\n      \"college\": \"\",\n      \"department\": \"\",\n      \"year\": \"\",\n      \"github\": \"\",\n      \"linkedin\": \"\"\n    },\n    \"team\": {\n      \"team_name\": \"Solo Dev\",\n      \"leader\": \"Alex Smith\",\n      \"members\": [],\n      \"team_size\": 1\n    },\n    \"documents\": {\n      \"resume_uploaded\": false,\n      \"college_id_uploaded\": true,\n      \"project_abstract\": \"\"\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/process",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["process"]
+        },
+        "description": "Processes profile with missing fields, invalid email/phone, and missing resume/abstract."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Process Registration - Invalid Team Size (POST /process)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"usr_103\",\n  \"input\": {\n    \"profile\": {\n      \"name\": \"Dave Miller\",\n      \"email\": \"dave@techu.edu\",\n      \"phone\": \"+19876543210\",\n      \"college\": \"Tech University\",\n      \"department\": \"Robotics\",\n      \"year\": \"Senior\",\n      \"github\": \"https://github.com/dave\",\n      \"linkedin\": \"https://linkedin.com/in/dave\"\n    },\n    \"team\": {\n      \"team_name\": \"Overcrowded Team\",\n      \"leader\": \"Dave Miller\",\n      \"members\": [\"M1\", \"M2\", \"M3\", \"M4\", \"M5\", \"M6\"],\n      \"team_size\": 7\n    },\n    \"documents\": {\n      \"resume_uploaded\": true,\n      \"college_id_uploaded\": true,\n      \"project_abstract\": \"Building giant robot swarm for hackathon challenge.\"\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/process",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["process"]
+        },
+        "description": "Rejects team sizes exceeding the 5-member limit."
+      },
+      "response": []
+    }
+  ]
+}
