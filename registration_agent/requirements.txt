@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+langchain
+langchain-ollama
+pydantic
+python-dotenv
+httpx
+pytest
